@@ -2,15 +2,27 @@
 
 一套面向科研、技术和项目汇报的可编辑 PowerPoint 版式。44 个示例页涵盖流程、架构、对照和多图展示，共用西安交通大学校园底图、校徽、蓝色一级标题和页眉横杠。示例里的研究主题、文字和配图可随本次汇报材料替换。
 
+## 安装并使用 Agent Skill
+
+1. 克隆仓库或下载 ZIP，将整个 [`skills/xjtu-ppt-template/`](skills/xjtu-ppt-template) 目录放入所用 Agent 应用的技能目录。保留目录名和内部结构，以便读到配套的 `layouts.json` 和 `assets/` 中的 PPTX。
+2. 按应用的方式启用 `xjtu-ppt-template`，然后提交汇报材料。可以直接说「用 `xjtu-ppt-template` Skill，把附件做成 8 页可编辑的课题汇报 PPTX。」
+
+技能入口是 [`SKILL.md`](skills/xjtu-ppt-template/SKILL.md)。宿主需支持加载 Agent Skills，生成演示文稿还需有编辑和另存 PPTX 的能力。[Agent Skills 规范](https://agentskills.io/specification)
+
+项目内安装时，可将整个目录复制到 Codex 项目的 `.agents/skills/` 或 Claude Code 项目的 `.claude/skills/`。在 Codex 中可用 `$xjtu-ppt-template`，在 Claude Code 中可用 `/xjtu-ppt-template`。[Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [Claude Code 技能文档](https://code.claude.com/docs/en/skills#where-skills-live)
+
 ## 仓库文件
 
 | 文件 | 用途 |
 | --- | --- |
+| [独立 Skill 目录](skills/xjtu-ppt-template) | 包含 `SKILL.md`、逐页索引和可编辑的 PowerPoint 模板，可整目录安装。 |
 | [PowerPoint 模板](template/xjtu-report-template-v2.pptx) | 44 页可编辑源版式，每页含选版标识及使用备注。 |
 | [AGENTS.md](AGENTS.md) | 给 Agent 的选版、图文替换和验收步骤。 |
 | [layouts.json](layouts.json) | 按原 PPTX 页码排列的逐页索引，记录内容结构、图组和图位、关系及替换说明。 |
 
-## 交给任意支持 PPTX 的 Agent
+## 直接把模板交给 Agent
+
+应用不支持安装 Skill 时，可把仓库根目录的 `AGENTS.md` 作为操作说明交给 Agent。
 
 1. 把仓库链接、本次汇报材料和下方提示词交给 Agent。如果它无法访问仓库，可把模板、`AGENTS.md` 和 `layouts.json` 一起上传。私有仓库需有相应读取权限。
 2. 提供主题、听众、时长或页数，以及正文、数据和配图。已知哪张图用在哪一节时，在材料中注明。
